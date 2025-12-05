@@ -1,0 +1,545 @@
+
+Conversation with Gemini
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thank You for Your Generosity! 🎉</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+
+        :root {
+
+            --primary-color: #007bff;
+
+            --accent-color: #e83e8c;
+
+            --success-color: #28a745;
+
+            --bg-start: #f8f9fa;
+
+            --bg-end: #ffffff;
+
+            --text-dark: #212529;
+
+        }
+
+
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+
+       
+
+        body {
+
+            background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+
+            color: var(--text-dark);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 50px 20px;
+
+        }
+
+
+
+        .thank-you-container {
+
+            max-width: 800px;
+
+            padding: 40px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+
+            animation: fadeIn 1s ease-out;
+
+        }
+
+
+
+        .icon-circle {
+
+            display: inline-flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            width: 120px;
+
+            height: 120px;
+
+            border-radius: 50%;
+
+            background: var(--success-color);
+
+            color: white;
+
+            font-size: 3rem;
+
+            margin-bottom: 30px;
+
+            animation: bounce 0.6s ease-out infinite alternate;
+
+        }
+
+
+
+        h1 {
+
+            font-size: 3.5rem;
+
+            color: var(--success-color);
+
+            margin-bottom: 15px;
+
+            font-weight: 800;
+
+        }
+
+
+
+        h2 {
+
+            font-size: 1.8rem;
+
+            color: var(--primary-color);
+
+            margin-bottom: 30px;
+
+            font-weight: 600;
+
+        }
+
+
+
+        p {
+
+            font-size: 1.1rem;
+
+            line-height: 1.7;
+
+            color: var(--text-dark);
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+        .details {
+
+            font-weight: 600;
+
+            color: var(--accent-color);
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border: 2px dashed rgba(0, 123, 255, 0.3);
+
+            border-radius: 10px;
+
+            display: inline-block;
+
+        }
+
+
+
+        .cta-button {
+
+            display: inline-block;
+
+            padding: 15px 30px;
+
+            background-color: var(--primary-color);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 50px;
+
+            font-weight: 700;
+
+            margin-top: 20px;
+
+            transition: background 0.3s, transform 0.3s;
+
+        }
+
+
+
+        .cta-button:hover {
+
+            background-color: #0056b3;
+
+            transform: translateY(-2px);
+
+        }
+
+
+
+        /* Motivational Quote Styling */
+
+        .quote-box {
+
+            margin-top: 50px;
+
+            padding: 30px;
+
+            background: var(--section-bg-b);
+
+            border-left: 5px solid var(--accent-color);
+
+            border-radius: 10px;
+
+            text-align: left;
+
+            position: relative;
+
+        }
+
+        .quote-box i {
+
+            font-size: 2rem;
+
+            color: var(--accent-color);
+
+            position: absolute;
+
+            top: 15px;
+
+            left: 15px;
+
+        }
+
+        .quote-box p {
+
+            font-size: 1.3rem;
+
+            font-style: italic;
+
+            margin-left: 40px;
+
+            color: #495057;
+
+        }
+
+        .quote-box small {
+
+            display: block;
+
+            margin-top: 15px;
+
+            text-align: right;
+
+            font-weight: 500;
+
+            color: var(--primary-color);
+
+        }
+
+
+
+        /* Keyframes */
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; transform: translateY(20px); }
+
+            to { opacity: 1; transform: translateY(0); }
+
+        }
+
+        @keyframes bounce {
+
+            0% { transform: translateY(0); }
+
+            100% { transform: translateY(-10px); }
+
+        }
+
+
+
+        canvas {
+
+            position: fixed;
+
+            top:0; left:0;
+
+            width:100%; height:100%;
+
+            pointer-events:none;
+
+            z-index:-1; /* Behind the content */
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="thank-you-container">
+
+        <div class="icon-circle">
+
+            <i class="fas fa-check"></i>
+
+        </div>
+
+       
+
+        <h1>Donation Successful!</h1>
+
+       
+
+        <h2 id="personal-message"></h2>
+
+
+
+        <p>
+
+            Your contribution is not just a monetary transfer; it is a **direct investment in human dignity**. Thanks to your generosity, we can immediately:
+
+        </p>
+
+        <ul>
+
+            <li><i class="fas fa-book-reader" style="color: var(--primary-color);"></i> Fund a full month of school meals for 5 children.</li>
+
+            <li><i class="fas fa-clinic-medical" style="color: var(--primary-color);"></i> Provide essential medication to our mobile health clinic for a week.</li>
+
+            <li><i class="fas fa-hand-holding-water" style="color: var(--primary-color);"></i> Help purchase a water filter for a village community.</li>
+
+        </ul>
+
+   
+
+        <div class="details" id="donation-details"></div>
+
+
+
+        <div class="quote-box">
+
+            <i class="fas fa-quote-left"></i>
+
+            <p>
+
+                "Every great and commanding movement in the annals of the world is the triumph of enthusiasm. Your support today is the seed of tomorrow's triumph."
+
+            </p>
+
+            <small>- Ralph Waldo Emerson (Adapted)</small>
+
+        </div>
+
+
+
+        <a href="/dona" class="cta-button">Return to Dashboard</a>
+
+    </div>
+
+
+
+    <canvas id="confetti-background"></canvas>
+
+
+
+    <script>
+
+        // Confetti Logic (Re-used for the background)
+
+        const canvas = document.getElementById('confetti-background');
+
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+
+        canvas.height = window.innerHeight;
+
+        let confettiParticles = [];
+
+        let animationInterval;
+
+
+
+        function createConfetti() {
+
+            confettiParticles = []; // Clear for a new burst
+
+            for(let i=0;i<200;i++){
+
+                confettiParticles.push({
+
+                    x: Math.random() * canvas.width,
+
+                    y: Math.random() * canvas.height - canvas.height,
+
+                    r: Math.random() * 6 + 4,
+
+                    d: Math.random() * 10 + 5,
+
+                    color: `hsl(${Math.random()*360}, 100%, 50%)`,
+
+                    tilt: Math.random() * 10 - 10,
+
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+
+                    tiltAngle: 0
+
+                });
+
+            }
+
+        }
+
+
+
+        function drawConfetti() {
+
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+            confettiParticles.forEach((p)=>{
+
+                ctx.beginPath();
+
+                ctx.lineWidth = p.r/2;
+
+                ctx.strokeStyle = p.color;
+
+                ctx.moveTo(p.x + p.tilt + p.r/4, p.y);
+
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/4);
+
+                ctx.stroke();
+
+            });
+
+            updateConfetti();
+
+            animationInterval = requestAnimationFrame(drawConfetti);
+
+        }
+
+
+
+        function updateConfetti() {
+
+            confettiParticles.forEach((p)=>{
+
+                p.tiltAngle += p.tiltAngleIncremental;
+
+                p.y += (Math.cos(p.d) + 3 + p.r/2)/2;
+
+                p.tilt = Math.sin(p.tiltAngle) * 15;
+
+                if(p.y > canvas.height) {
+
+                    // Reset confetti particle to the top
+
+                    p.y = -10;
+
+                    p.x = Math.random()*canvas.width;
+
+                }
+
+            });
+
+        }
+
+
+
+        window.onload = () => {
+
+            // Start the confetti background animation immediately
+
+            createConfetti();
+
+            drawConfetti();
+
+
+
+            // Retrieve data from local storage
+
+            const amount = localStorage.getItem('lastDonationAmount') || 'N/A';
+
+            const name = localStorage.getItem('lastDonationName') || 'Generous Donor';
+
+
+
+            const messageElement = document.getElementById('personal-message');
+
+            const detailsElement = document.getElementById('donation-details');
+
+
+
+            // Construct personalized message
+
+            if (name !== 'Generous Donor') {
+
+                messageElement.textContent = `A special act of kindness in tribute to ${name}!`;
+
+                detailsElement.innerHTML = `Amount: **₹${amount}** | Tribute to: **${name}**`;
+
+            } else {
+
+                messageElement.textContent = `Your ₹${amount} contribution will change lives!`;
+
+                detailsElement.innerHTML = `Amount: **₹${amount}**`;
+
+            }
+
+
+
+            // Optional: Clear data after displaying
+
+            localStorage.removeItem('lastDonationAmount');
+
+            localStorage.removeItem('lastDonationName');
+
+        };
+
+
+
+        window.addEventListener('resize', ()=>{
+
+            canvas.width = window.innerWidth;
+
+            canvas.height = window.innerHeight;
+
+        });
+
+    </script>
+
+</body>
+
+</html>

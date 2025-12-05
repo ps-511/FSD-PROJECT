@@ -1,0 +1,9 @@
+<h2>Thank You!</h2>
+<p>You donated ₹<%= amount %></p>
+<div>Total Donations: ₹<%= totalDonations %></div>
+<table>
+<tr><th>Date</th><th>Amount</th></tr>
+<% donations.forEach(d => { %>
+<tr><td><%= d.date.toDateString() %></td><td>₹<%= d.amount %></td></tr>
+<% }) %>
+</table>

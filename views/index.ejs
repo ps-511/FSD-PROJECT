@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Welfare - Make a Difference</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* New Gradient Palette */
+    :root {
+      --color-primary: #007bff; /* Blue */
+      --color-secondary: #ffc107; /* Yellow */
+      --gradient-header: linear-gradient(90deg, #3498db, #2980b9); /* Bright/Mid Blue */
+      --gradient-hero: linear-gradient(135deg, #00c6ff, #0072ff); /* Deep Blue Sky */
+      --gradient-mission-bg: linear-gradient(180deg, #ffffff, #f0f2f5); /* White to Light Gray */
+      --gradient-auth-bg: linear-gradient(135deg, #f76b1c, #f7a31c); /* Orange/Sunset */
+      --color-text-dark: #333;
+      --color-text-light: white;
+      /* New full-page gradient */
+      --gradient-body: linear-gradient(135deg, #e0f7fa, #bbdefb, #c8e6c9);
+    }
+
+    /* Apply full-page gradient to body */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--color-text-dark);
+      scroll-behavior: smooth;
+      background: var(--gradient-body);
+      min-height: 100vh;
+      background-size: 400% 400%;
+      animation: backgroundPan 30s ease infinite;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 30px auto; 
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.4s ease-out, box-shadow 0.4s ease-out; 
+      background: white; /* Add white background to sections */
+    }
+
+    /* Transition/Animation for main motivational sections */
+    .mission:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+    }
+    
+    .auth-container:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    /* --- Header / Navigation - Mid Blue Gradient --- */
+    .header {
+      background: var(--gradient-header);
+      color: var(--color-text-light);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0; 
+      border-radius: 0;
+    }
+
+    .header .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    
+    .header .tagline {
+        font-size: 0.9rem;
+        font-style: italic;
+        opacity: 0.8;
+    }
+
+    .header nav a {
+      color: var(--color-text-light);
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 600;
+      transition: color 0.3s, border-bottom 0.3s;
+      padding-bottom: 5px;
+    }
+
+    .header nav a:hover {
+      color: #e6f7ff;
+      border-bottom: 2px solid #e6f7ff;
+    }
+
+    /* --- Intro Section (Hero) - Deep Blue Sky Gradient with Box Effect --- */
+    .intro-wrapper {
+        background: var(--gradient-hero);
+        padding: 1px 0;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+    }
+
+    .intro {
+        background: none;
+        color: var(--color-text-light);
+        text-align: center;
+        padding: 150px 20px;
+        position: relative;
+        overflow: hidden;
+        margin: 0 auto;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+    }
+
+    .intro-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: fadeIn 2s;
+    }
+
+    .intro-content h1 {
+      font-size: 4rem;
+      animation: slideIn 1s ease-out;
+      font-weight: 800;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .intro-content p {
+      font-size: 1.5rem;
+      margin: 20px auto 40px;
+      color: #d8e5ff;
+      font-weight: 400;
+    }
+
+    .intro-content button {
+        padding: 1rem 3rem;
+        border: none;
+        border-radius: 50px;
+        background: var(--color-secondary);
+        color: var(--color-text-dark);
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .intro-content button:hover {
+        transform: translateY(-5px) scale(1.02);
+        background: #ffdb58;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* --- Motivation / Mission Section - Light Gradient --- */
+    .mission {
+        text-align: center;
+        padding: 100px 20px;
+        background: var(--gradient-mission-bg);
+        border-top: 5px solid #d9d9d9;
+    }
+
+    .mission h2 {
+        font-size: 3rem;
+        color: var(--color-primary); 
+        margin-bottom: 40px;
+    }
+
+    .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .mission-item {
+        padding: 30px;
+        border-radius: 12px;
+        background: white; 
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        text-align: left;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .mission-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .mission-item h3 {
+        color: #3498db;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    /* --- Dedicated Login/Register Area - Sunset/Orange Gradient --- */
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 60px 20px;
+        background: var(--gradient-auth-bg); 
+    }
+
+    .auth-card {
+        flex: 0 1 450px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+    }
+
+    .auth-card:hover {
+        transform: scale(1.02); 
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .auth-text {
+      padding: 30px;
+    }
+
+    .auth-text h3 {
+        font-size: 1.8rem;
+        color: #e67e22;
+    }
+
+    .auth-text button {
+      padding: 0.8rem 2.5rem;
+      margin-top: 15px;
+      border: none;
+      border-radius: 50px;
+      background: #e67e22;
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .auth-text button:hover {
+      background: #d45c18;
+      box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+    }
+
+    .auth-image {
+        height: 150px;
+        overflow: hidden;
+    }
+
+    .auth-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* --- Footer - Solid Dark Blue --- */
+    .footer {
+      background: #1f3a93;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 5px solid #3498db;
+      margin-bottom: 0;
+      border-radius: 16px 16px 0 0; 
+      transition: none;
+    }
+
+    .footer p {
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        color: #d8e5ff;
+    }
+    
+    .footer strong {
+        color: var(--color-secondary);
+    }
+
+    /* --- Keyframe Animations --- */
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes backgroundPan {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 900px) {
+        .intro-content { padding: 20px; }
+        .intro-content h1 { font-size: 3rem; }
+    }
+    @media (max-width: 768px) {
+        section { margin: 20px auto; }
+        .intro-wrapper { border-radius: 0; }
+        .intro-content h1 { font-size: 2.5rem; }
+        .intro-content p { font-size: 1.2rem; }
+        .mission h2 { font-size: 2rem; }
+        .header { flex-direction: column; align-items: flex-start; }
+        .header nav { margin-top: 15px; }
+        .header nav a { margin: 0 10px; }
+        .auth-container { flex-direction: column; gap: 20px; }
+        .auth-card { flex: 0 1 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">🌍 Social Impact</div>
+    <div class="tagline">Empowering change, one community at a time.</div>
+    <nav>
+      <a href="#mission">Our Mission</a>
+      <a href="#action">How We Help</a>
+      <a href="#auth">Account</a>
+    </nav>
+  </header>
+
+  <div class="intro-wrapper">
+    <section class="intro">
+        <div class="intro-content">
+            <h1>Igniting Hope. Building Futures.</h1>
+            <p>
+                Your involvement is the catalyst for genuine, lasting change. Join us in providing the fundamental pillars of a secure life: **Education, Health, and Opportunity** for the world's most vulnerable communities.
+            </p>
+            <button onclick="location.href='#mission'">Discover Our Mission</button>
+        </div>
+    </section>
+  </div>
+
+  <section id="mission" class="mission">
+    <h2>Our Driving Motivation: The Power of Collective Compassion</h2>
+    <p>
+        At Social Impact, we believe that **every individual deserves dignity and the chance to thrive.** Our motivation stems from the profound understanding that global challenges require unified, sustained action. We operate on the ground, creating transparent pathways for your generosity to directly empower those who need it most. We don't just provide aid; we invest in human potential.
+    </p>
+    <div class="mission-grid">
+        <div class="mission-item">
+            <h3>Pillar 1: Sustainable Education</h3>
+            <p>
+                Education is the ultimate equalizer. We fund schools, provide scholarships, and equip learning centers with modern tools, ensuring children and adults alike gain the knowledge required to break the cycle of poverty and lead self-sufficient lives.
+            </p>
+        </div>
+        <div class="mission-item">
+            <h3>Pillar 2: Accessible Healthcare</h3>
+            <p>
+                A healthy community is a productive community. Our programs establish mobile clinics, provide essential medicines, and fund preventative health campaigns in remote areas, guaranteeing basic medical care is not a luxury, but a fundamental right.
+            </p>
+        </div>
+        <div class="mission-item">
+            <h3>Pillar 3: Economic Opportunity</h3>
+            <p>
+                We empower communities through entrepreneurship and skill-building workshops. By providing micro-loans and vocational training, we help individuals establish small businesses, securing stable incomes and fostering economic independence.
+            </p>
+        </div>
+    </div>
+  </section>
+
+  <section id="action" class="mission" style="padding-top: 40px; border-top: none;">
+    <h2>See Your Impact in Action</h2>
+    <p>
+        Transparency is our promise. When you contribute, you're not just donating money; you're funding a specific outcome. Whether it’s supplying clean water to a village for a month or supporting a child's full year of schooling, our detailed tracking shows you the real-world consequence of your generosity. Start your journey with us and witness the extraordinary changes your support makes possible.
+    </p>
+  </section>
+
+  <section id="auth" class="auth-container">
+    <div class="auth-card">
+        <div class="auth-image">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=450&h=150&q=80" alt="Login illustration">
+        </div>
+        <div class="auth-text">
+            <h3>Returning User? Login</h3>
+            <p>
+                Welcome back! Log in to manage your active donations, review your contribution history, and get the latest updates on the projects you support.
+            </p>
+            <button onclick="location.href='/login'">Secure Login</button>
+        </div>
+    </div>
+    
+    <div class="auth-card">
+        <div class="auth-image">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=450&h=150&q=80" alt="Register illustration">
+        </div>
+        <div class="auth-text">
+            <h3>New Here? Register Now</h3>
+            <p>
+                Sign up to create your profile, choose your preferred causes, and begin tracking your journey of social impact. It’s fast, secure, and the first step to making a real difference.
+            </p>
+            <button onclick="location.href='/register'">Start Making a Difference</button>
+        </div>
+    </div>
+  </section>
+
+  <section class="footer">
+    <p>
+        © 2025 Social Welfare Initiative. All Rights Reserved. **|** We are a registered non-profit committed to **100% transparency** in all our operations.
+        <br>
+        **Together, we are building a foundation for a better, more equitable world.**
+    </p>
+  </section>
+</body>
+
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Donation App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --dark-bg: #1A1A1A; /* Very dark background */
+            --card-bg: rgba(255, 255, 255, 0.08); /* Translucent dark for card */
+            --input-bg: rgba(255, 255, 255, 0.05); /* Translucent dark for inputs */
+            --border-color: rgba(255, 255, 255, 0.1); /* Subtle border for glass effect */
+            --text-color: #E0E0E0; /* Light text */
+            --placeholder-color: #B0B0B0; /* Slightly darker light for placeholders */
+            --primary-button-bg: #E0E0E0; /* Light button for contrast */
+            --primary-button-text: #1A1A1A; /* Dark text for light button */
+            --accent-color: #A0A0A0; /* General accent for borders/focus */
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Keyframes for animations */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle background pattern for depth */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(200, 50, 200, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(50, 150, 250, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 380px; 
+            padding: 40px 30px; 
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px var(--shadow-color);
+            color: var(--text-color);
+            position: relative;
+            animation: fadeInScale 0.6s ease-out forwards;
+        }
+
+        h2 {
+            font-size: 1.8rem; 
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-color);
+            text-align: center;
+            animation: slideInUp 0.5s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        /* Message Styling */
+        .error, .success {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            border-width: 1px;
+            border-style: solid;
+            text-align: center;
+            animation: slideInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        .error {
+            color: #F87171; 
+            background-color: rgba(248, 113, 113, 0.15); 
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+        .success {
+            color: #34D399; 
+            background-color: rgba(52, 211, 153, 0.15); 
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        /* Form Styling */
+        form div {
+            margin-bottom: 20px; 
+            position: relative;
+            animation: slideInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        form div:nth-child(1) { animation-delay: 0.3s; }
+        form div:nth-child(2) { animation-delay: 0.4s; }
+        
+        /* Input & Icon Styling */
+        .input-group {
+            position: relative;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 18px; 
+            padding-left: 50px; 
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        input::placeholder {
+            color: var(--placeholder-color);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--placeholder-color);
+            font-size: 1.1rem;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 16px;
+            margin-top: 30px; 
+            background-color: var(--primary-button-bg);
+            color: var(--primary-button-text);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem; 
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.5s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #FFFFFF;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        button[type="submit"]:active {
+            transform: scale(0.98); 
+            background-color: #F0F0F0; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* New Link Container Styling for Vertical Stack */
+        .link-container { 
+            margin-top: 30px; 
+            display: flex;
+            flex-direction: column; /* Force vertical stacking */
+            gap: 15px; /* Spacing between the two paragraphs */
+        }
+
+        /* Register/Home Link Styling */
+        .register-link, .home-link {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--placeholder-color);
+            opacity: 0; /* Handled by animation below */
+            margin: 0; /* Resetting default margins for p tags */
+            padding: 0;
+            animation: slideInUp 0.5s ease-out forwards;
+        }
+
+        /* Animation Delays for Links */
+        .register-link { animation-delay: 0.6s; }
+        .home-link { animation-delay: 0.7s; }
+
+
+        .register-link a, .home-link a {
+            color: var(--text-color); 
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        
+        .register-link a:hover, .home-link a:hover {
+            color: var(--primary-button-bg); 
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        
+        <h2>Log In to Your Account</h2>
+
+        <% if (success) { %>
+            <div class="success">
+                <%= success %>
+            </div>
+        <% } %>
+
+        <% if (error) { %>
+            <div class="error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="email" name="email" required 
+                        placeholder="Email Address" value="<%= email || '' %>">
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="password" name="password" required
+                        placeholder="Password">
+            </div>
+            
+            <button type="submit">Log In</button>
+        </form>
+
+        <!-- Links are now stacked vertically -->
+        <div class="link-container">
+            <p class="register-link">
+                Don't have an account? <a href="/register">Register here</a>
+            </p>
+            <p class="home-link">
+                <a href="/">← Back to Home</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

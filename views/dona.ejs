@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate | Social Welfare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* 🟢 LIGHT BACKGROUND COLORS 🟢 */
+            --primary-color: #007bff; /* Primary Blue */
+            --secondary-color: #6c757d; /* Gray */
+            --accent-color: #e83e8c; /* Pink Accent */
+            --bg-start: #e9f2fa; /* Very Light Blue */
+            --bg-end: #ffffff; /* White */
+            --text-dark: #212529; /* Dark text for readability */
+            --card-bg: #ffffff; 
+            --section-bg-a: #ffffff; /* New Section Color A (White) */
+            --section-bg-b: #eef5fc; /* New Section Color B (Light Sky Blue) */
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --success: #28a745;
+            --error: #dc3545;
+            --ticker-bg: #f8f9fa; /* Light background for the ticker */
+            --ticker-text: #495057;
+            --active-heart: #dc3545; /* Red Heart Color */
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: block;
+            position: relative;
+            padding-top: 70px;
+        }
+        
+        /* === NAV BAR STYLES === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            z-index: 100;
+        }
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center; 
+        }
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 30px;
+            font-size: 1rem;
+            transition: color 0.2s, border-bottom 0.2s;
+            padding-bottom: 5px;
+        }
+        .nav-links a:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        .nav-links .hero-cta {
+            padding: 10px 20px; 
+            line-height: 1; 
+            margin-left: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Styling for the Logout link */
+        #logout-link {
+            color: var(--error);
+            font-weight: 600;
+            margin-right: -20px; 
+        }
+        #logout-link:hover {
+            color: var(--error);
+            border-bottom: 2px solid var(--error);
+        }
+        
+        /* === ANIMATIONS & SCROLL REVEAL === */
+        .reveal-left { opacity: 0; transform: translateX(-100px); transition: all 1s ease-out; }
+        .reveal-right { opacity: 0; transform: translateX(100px); transition: all 1s ease-out; }
+        .reveal-visible { opacity: 1; transform: translateX(0); }
+
+        /* === TYPING EFFECT STYLES === */
+        .typing-container { min-height: 1.5rem; }
+        .typing-cursor {
+            border-right: 2px solid var(--primary-color);
+            animation: blink-caret 0.75s step-end infinite;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-color); }
+        }
+
+        /* === GLOBAL LAYOUT & HERO === */
+        .section {
+            padding: 100px 5%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero { min-height: calc(100vh - 70px); background: transparent; padding-bottom: 50px; }
+        #hero h1 { font-size: 4.5rem; font-weight: 800; color: var(--primary-color); text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); margin-bottom: 25px; line-height: 1.1; }
+        #hero h2 { font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 25px; line-height: 1.1; margin-top: -20px; }
+        #hero p { 
+            font-size: 1.3rem; color: var(--secondary-color); margin-bottom: 30px; max-width: 900px; 
+            line-height: 1.7; font-weight: 400; text-align: center;
+        }
+        .hero-cta { 
+            padding: 18px 40px; background-color: var(--primary-color); color: white; border-radius: 50px; 
+            font-weight: 700; text-decoration: none; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+            transition: all 0.3s;
+        }
+        .hero-cta:hover { background-color: #0056b3; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4); }
+        
+        /* 🔄 DONATION ROTATOR STYLES 🔄 */
+        .donation-ticker-wrapper {
+            width: 100%;
+            background-color: var(--ticker-bg);
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            height: 80px; 
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .donation-ticker {
+            width: 80%;
+            max-width: 650px; 
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .donation-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1.1rem; /* Slightly larger text */
+            color: var(--ticker-text);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            opacity: 0; 
+            transition: opacity 0.5s ease-in-out; /* Fade transition */
+            white-space: nowrap;
+        }
+
+        .donation-item.active {
+            opacity: 1; 
+        }
+
+        .donation-item i {
+            color: var(--active-heart); /* Red Heart */
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .donation-item .donor-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+        
+        .donation-item .amount {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-left: 5px;
+        }
+
+        .donation-item .message {
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-left: 10px;
+            font-size: 0.95em; /* Slightly smaller than main text */
+        }
+        /* 🔄 END DONATION ROTATOR STYLES 🔄 */
+
+        /* === CONTENT SECTIONS === */
+        .impact-section {
+            padding: 80px 5%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #impact-1-2 { background-color: var(--section-bg-b); } 
+        #impact-3-4 { background-color: var(--section-bg-a); } 
+        .content-block {
+            display: flex; gap: 60px; max-width: 1300px; margin: 40px 0; align-items: center;
+            padding: 40px; border-radius: 15px; background: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .content-block.reverse { flex-direction: row-reverse; }
+        .content-text { text-align: left; flex: 1.5; }
+        .content-text h3 { font-size: 2.5rem; margin-bottom: 20px; color: var(--accent-color); font-weight: 700; }
+        .content-text p { font-size: 1.1rem; line-height: 1.8; color: var(--text-dark); margin-bottom: 25px; }
+        
+        .content-image { 
+            flex: 1; 
+            max-width: 450px; 
+            height: 300px; 
+            overflow: hidden; 
+        }
+        
+        .content-image img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+        }
+
+        /* === FAQ SECTION === */
+        #faq-section { background-color: #e9ecef; }
+        .faq-container { width: 100%; max-width: 900px; margin-top: 40px; }
+        .faq-item { 
+            border: 1px solid rgba(0, 0, 0, 0.1); margin-bottom: 15px; background: var(--card-bg);
+            border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .faq-question {
+            padding: 20px 30px; cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-size: 1.2rem; font-weight: 600; color: var(--primary-color);
+            transition: background 0.2s;
+        }
+        .faq-question:hover { background: rgba(0, 123, 255, 0.05); }
+        .faq-icon { font-size: 1.8rem; transition: transform 0.3s; color: var(--accent-color); }
+        .faq-answer {
+            padding: 0 30px; max-height: 0; overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s;
+            font-size: 1rem; color: var(--secondary-color);
+        }
+        .faq-item.active .faq-answer {
+            padding: 10px 30px 20px; 
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        /* === DONATION FORM SECTION === */
+        #donation-form-section { background: transparent; }
+        .form-container { 
+            background: var(--card-bg); border-radius: 20px; padding: 40px 50px; width:100%; 
+            max-width:550px; box-shadow:0 15px 45px rgba(0,0,0,0.25); z-index:10; 
+            position:relative; border: 1px solid rgba(0, 0, 0, 0.1); margin-top: 40px;
+        }
+        .form-container h2 { font-size: 2.5rem; margin-bottom:10px; color: var(--text-dark); }
+        .user-indicator { font-size: 1rem; font-weight: 500; color: var(--secondary-color); margin-bottom: 30px; padding-bottom: 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+        form { display:flex; flex-direction:column; gap:25px; margin-top:20px; }
+        label { text-align:left; font-size:1.1rem; font-weight:600; color: var(--text-dark); margin-bottom: -15px; }
+        input[type="number"], input[type="text"] { 
+            padding:15px 20px; border-radius:10px; border:1px solid #ced4da; outline:none; 
+            background: white; color: var(--text-dark); font-size: 1.1rem; transition:0.3s; 
+        }
+        input:focus { background: #fff; border-color: var(--primary-color); box-shadow:0 0 10px rgba(0, 123, 255, 0.4); }
+        button { 
+            margin-top:25px; padding:18px; border:none; border-radius:10px; 
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); 
+            color:white; font-size:1.3rem; font-weight:700; cursor:pointer; 
+            letter-spacing: 1px; box-shadow: 0 5px 20px rgba(232, 62, 140, 0.4);
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        button:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(232, 62, 140, 0.6); }
+        
+        .popup { position: fixed; top: 90px; right: 20px; padding: 15px 20px; border-radius: 10px; color: white; font-weight: 600; display: none; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .popup.success { background-color: var(--success); }
+        .popup.error { background-color: var(--error); }
+        canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9; }
+        
+        /* === FOOTER STYLES === */
+        .footer {
+            background-color: var(--text-dark);
+            color: #ccc;
+            padding: 50px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        .footer-col {
+            width: 20%;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            width: fit-content;
+        }
+        .footer-col a, .footer-col p {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--primary-color); }
+        .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background-color: rgba(255,255,255,0.1);
+            margin: 0 10px 10px 0;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: white;
+            transition: all 0.5s;
+        }
+        .social-links a:hover {
+            color: var(--text-dark);
+            background-color: var(--primary-color);
+        }
+        .copyright {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Custom CSS that MUST be defined for the bar to show */
+
+.progress {
+    display: flex;
+    height: 1rem; /* Adjust to 30px if needed */
+    overflow: hidden;
+    font-size: .75rem;
+    background-color: #e9ecef; /* Light gray background for the track */
+    border-radius: .25rem;
+}
+
+.progress-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #28a745; /* Green color (or similar for bg-success) */
+    transition: width .6s ease;
+}
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 3rem; }
+            #hero p { font-size: 1rem; }
+            .content-block { flex-direction: column; }
+            .content-block.reverse { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <a href="#hero" class="nav-logo"><i class="fas fa-hand-holding-heart"></i> SocialWelfare</a>
+        <div class="nav-links">
+            <a href="#impact-1-2">Our Impact</a>
+            <a href="#faq-section">FAQ</a>
+            <a href="/login" id="logout-link">Logout <i class="fas fa-sign-out-alt"></i></a> 
+            <a href="#donation-form-section" class="hero-cta">Donate Now</a>
+        </div>
+    </nav>
+    
+    <section id="hero" class="section">
+        <h1 class="reveal-left">Welcome, <%= user.name || 'Donor' %>❤️!</h1>
+        <h2 class="reveal-left" style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 25px; line-height: 1.1; margin-top: -20px;">A Global Movement for Local Change</h2>
+        
+        <p id="typed-text" class="reveal-right typing-container" style="min-height: 140px;"></p>
+        
+        <span id="text-source" style="display: none;">
+            Welcome to the nexus of compassion and action. Our platform is dedicated to channeling the generosity of individuals like you into high-impact social welfare programs around the globe. We operate on principles of radical transparency, ensuring that every penny you contribute is meticulously tracked and effectively deployed to foster education, ensure health equity, and provide essential resources for vulnerable populations. Your choice to donate here is a direct investment in human dignity and collective prosperity. Thank you for being the change we need.
+        </span>
+<div class="donation-tracker-container">
+    <h3>Our Community Goal</h3>
+    <p>Help us reach our ₹1,00,000 target!</p>
+    
+    <div id="donationProgressBar" class="progress" style="height: 30px; position: relative;">
+        
+        <div 
+            class="progress-bar bg-success" 
+            role="progressbar" 
+            style="width: 0%; z-index: 1;" 
+            aria-valuenow="0" 
+            aria-valuemin="0" 
+            aria-valuemax="50000" id="progressBarInner">
+        </div>
+        
+        <span id="progressText" style="position: absolute; top: 0; left: 0; width: 100%; text-align: center; line-height: 30px; color: #333; font-weight: bold; z-index: 2;">
+            ₹0.00 (0%)
+        </span>
+    </div>
+    
+    <p class="mt-2" style="text-align: center; font-weight: bold;">
+        Target: ₹1,00,000 | Current:  ₹<span id="currentAmount">0.00</span> </p>
+</div>
+    
+   
+</div>
+        <p class="reveal-right" style="font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--primary-color);">
+            "The future belongs to those who believe in the beauty of their dreams and act upon them." - Our guiding principle.
+        </p>
+        <a href="#donation-form-section" class="hero-cta reveal-left">Commit Your Support Today &rarr;</a>
+    </section>
+
+    <div class="donation-ticker-wrapper">
+        <div class="donation-ticker">
+            <div id="ticker-content">
+                </div>
+        </div>
+    </div>
+    
+    <div id="impact-1-2" class="impact-section">
+        <h2 style="font-size: 3rem; color: var(--primary-color); margin-bottom: 50px;">Our Two Pillars of Impact</h2>
+        
+        <div class="content-block">
+            <div class="content-text reveal-left">
+                <h3>Empowering Futures Through Comprehensive Educational Sponsorship</h3>
+                <p>
+                    Education is the cornerstone of sustainable development and the most effective way to break intergenerational cycles of poverty. Our educational sponsorship program goes far beyond tuition fees. We provide a holistic ecosystem of support including school supplies, essential transportation, nutritious midday meals, and access to crucial technology like tablets and computers for digital literacy training. We focus on areas where educational access is severely limited due to geographic isolation or economic hardship. By ensuring children are healthy, well-fed, and equipped with the right tools, we maximize their potential for success.
+                </p>
+                
+            </div>
+            <div class="content-image reveal-right">
+                <img src="https://images.pexels.com/photos/12199101/pexels-photo-12199101.jpeg" alt="Students receiving education materials">
+            </div>
+        </div>
+
+        <hr style="width: 80%; border: 0; border-top: 1px solid #dcdcdc; margin: 50px 0;">
+
+        <div class="content-block reverse">
+            <div class="content-text reveal-right">
+                <h3>Achieving Health Equity: Mobile Clinics and Preventative Care</h3>
+                <p>
+                    We believe that healthcare is a fundamental human right. Our primary focus in the health sector involves deploying **mobile medical clinics** to remote villages and urban slums where permanent healthcare facilities are non-existent or inaccessible. These clinics are staffed by volunteer doctors and nurses who provide immediate care, chronic disease management, and essential vaccinations. Access to medication, particularly for chronic conditions like diabetes and hypertension, is maintained through a consistent supply chain established through international partnerships.
+                </p>
+                
+            </div>
+            <div class="content-image reveal-left">
+                <img src="https://images.pexels.com/photos/3913027/pexels-photo-3913027.jpeg" alt="A healthcare worker providing aid">
+            </div>
+        </div>
+    </div>
+
+    <div id="impact-3-4" class="impact-section">
+        <h2 style="font-size: 3rem; color: var(--accent-color); margin-bottom: 50px;">Accountability and Acknowledgment</h2>
+        
+        <div class="content-block">
+            <div class="content-text reveal-left">
+                <h3>The Poignant Power of Tribute Donations and Financial Clarity</h3>
+                <p>
+                    Our unique **Tribute Donation** feature allows you to dedicate your charitable act to a significant person in your life—whether to honor a birthday, memorialize a loved one, or recognize a mentor's influence. This gesture transforms a simple transaction into a deeply personal, meaningful act of gratitude and remembrance. The recipient's name (or the honored party's name) is securely recorded in our system and acknowledged on your personal donation certificate, creating a permanent link between their inspiration and the tangible good achieved by your gift. This practice reinforces the human connection at the core of our welfare mission.
+                </p>
+                
+            </div>
+            <div class="content-image reveal-right">
+                <img src="https://images.pexels.com/photos/4964491/pexels-photo-4964491.jpeg" alt="Hands holding a heart">
+            </div>
+        </div>
+    </div>
+
+    <section id="faq-section" class="section">
+        <h2 style="font-size: 3rem; color: var(--text-dark); margin-bottom: 50px;">Your Questions Answered by Our Chief Accountability Officer</h2>
+        <div class="faq-container reveal-left">
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the exact process for fund allocation and audit trail tracking?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>When you complete a donation, the funds are immediately channeled into our primary restricted fund. From there, 94% is allocated to our three core programming funds: Education (40%), Health (40%), and General Emergency Reserve (20%). The remaining portion covers necessary operational costs. Every expenditure, from the purchase of a single textbook to the deployment of a mobile clinic, is logged in a secure, immutable ledger (our internal system) which is then verified by a third-party international accounting firm. Donors can receive annual reports detailing exactly where their money went, ensuring accountability. We pride ourselves on keeping administrative costs below 5%, maximizing the impact of your generosity. This commitment to openness ensures your funds work as hard as possible for those in need.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What security measures are in place to protect my financial and personal data?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We implement bank-level security protocols. Payment processing is handled by PCI-DSS compliant financial partners (e.g., Stripe, PayPal), meaning we **never store** sensitive credit card or bank account details on our servers. Your personal information (name, email, donation history) is encrypted using AES-256 standards both during transmission (TLS 1.3) and storage (at rest). The only data permanently linked to the donation is your secure `user` ID, the `amount`, and the optional `receiverName`. We undergo regular penetration testing and vulnerability assessments to maintain the highest levels of digital security against evolving threats. Your trust is our highest priority, and we treat your data with the utmost confidentiality.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the policy regarding recurring donations versus one-time gifts?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>While this page facilitates **one-time contributions**, we encourage you to consider the immense value of **recurring monthly donations**. Recurring support creates a predictable revenue stream, allowing us to commit to long-term, multi-year projects such as hiring permanent local teachers, establishing year-round feeding programs, or leasing critical medical equipment. This stability transforms reactive emergency aid into proactive, sustainable development. Our 'Sponsor a Cause' program offers automated monthly debits, providing you with fewer receipts but a greater sense of consistent impact. You can manage, pause, or cancel recurring payments anytime through your user dashboard.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the legal standing of the "Donate on behalf of" tribute feature?
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The **"Donate on behalf of"** field is a social and commemorative feature only. Legally, the donation is made by the account holder (you) and the tax receipt or deduction certificate will be issued solely in your name (or your organization's name). The recipient name is recorded for acknowledgment and tribute purposes, but confers no legal, tax, or financial benefit to that individual. We ensure clear communication that this feature is purely honorific, respecting all legal and financial compliance requirements related to charitable giving and taxation.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="donation-form-section" class="section">
+        <h2 style="font-size: 3rem; color: var(--text-dark);">Pledge Your Support Today</h2>
+        <div class="form-container reveal-right">
+            
+            <h2>Welcome!</h2>
+            
+            <p class="user-indicator">Secure donation linked to account: **<%= user.name || 'Anonymous Donor' %>**</p>
+
+            <form id="donationForm" action="/dona" method="POST">
+                <input type="hidden" name="userId" value="<%= user.id %>"> 
+                
+                <label for="receiverName">Donate on behalf of (Tribute Name - Optional)</label>
+                <input type="text" id="receiverName" name="receiverName" placeholder="Enter recipient's full name for tribute">
+
+                <label for="amount">Donation Amount (₹)</label>
+                <input type="number" id="amount" name="amount" placeholder="Minimum contribution is ₹100 for processing" min="100" required>
+                
+                <button type="submit">Complete Donation</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-col" style="min-width: 250px;">
+            <h4><i class="fas fa-hand-holding-heart"></i> SocialWelfare</h4>
+            <p>Committed to transparency and maximizing the impact of every donation. Changing lives, one contribution at a time.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#hero">Home</a>
+            <a href="#impact-1-2">Impact Stories</a>
+            <a href="#faq-section">FAQ</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+            <h4>Program Focus</h4>
+            <a href="#">Education & Literacy</a>
+            <a href="#">Health & Nutrition</a>
+            <a href="#">Emergency Relief</a>
+            <a href="#">Community Development</a>
+        </div>
+        <div class="footer-col">
+            <h4>Get In Touch</h4>
+            <p>Email: support@socialwelfare.org</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Address: 123 Welfare Blvd, City, Country</p>
+        </div>
+        <div class="copyright">
+            &copy; 2025 SocialWelfare Foundation. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div id="popup" class="popup"></div>
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // ===== Donation Progress Bar Logic =====
+// ===== Donation Progress Bar Logic (MONEY TARGET) =====
+const GOAL_AMOUNT = 100000; // ✅ Define your target money goal
+
+// Helper function to format money to INR (₹1,234.56)
+function formatCurrency(amount) {
+    // Ensure the amount is a number and fix to 2 decimal places before formatting
+    const numericAmount = parseFloat(amount);
+    if (isNaN(numericAmount)) return '0.00';
+    
+    return numericAmount.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+}
+
+
+async function updateDonationProgressBar() {
+    try {
+        // ✅ NEW API ROUTE
+        const response = await fetch('/api/donations/total-amount'); 
+        
+        if (!response.ok) {
+            throw new Error(`Failed to fetch amount: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        const currentAmount = data.total || 0; // The total money collected
+
+        // 1. Calculate Percentage
+        let percentage = (currentAmount / GOAL_AMOUNT) * 100;
+        percentage = Math.min(percentage, 100); 
+
+        // 2. Get Elements
+        const progressBarInner = document.getElementById('progressBarInner');
+        const progressText = document.getElementById('progressText');
+        const currentAmountText = document.getElementById('currentAmount'); // ✅ NEW ID
+
+        if (progressBarInner && progressText && currentAmountText) {
+            
+            const currentAmountFormatted = formatCurrency(currentAmount);
+
+            // 3. Update the visual bar width
+            progressBarInner.style.width = percentage.toFixed(2) + '%'; 
+            progressBarInner.setAttribute('aria-valuenow', currentAmount);
+
+            // 4. Update the text OVER the bar
+            progressText.textContent = `₹${currentAmountFormatted} (${percentage.toFixed(1)}%)`; // Use 1 decimal for percentage
+
+            // 5. Update the text OUTSIDE the bar
+            currentAmountText.textContent = currentAmountFormatted;
+            
+            // 6. Conditional Text Color Change (For readability)
+            if (percentage < 15) { 
+                progressText.style.color = '#333'; 
+            } else {
+                progressText.style.color = 'white'; 
+            }
+            
+            // 7. Handle Goal Met
+            if (currentAmount >= GOAL_AMOUNT) {
+                 progressBarInner.classList.remove('bg-success');
+                 progressBarInner.classList.add('bg-primary'); 
+                 progressText.textContent = `GOAL REACHED! ₹${currentAmountFormatted}`;
+            }
+        }
+
+    } catch (error) {
+        console.error("Error updating progress bar:", error);
+    }
+}
+// Call the function when the page loads
+document.addEventListener('DOMContentLoaded', updateDonationProgressBar);
+// Call the function when the page loads
+document.addEventListener('DOMContentLoaded', updateDonationProgressBar);
+
+// IMPORTANT: After a successful donation, you must also call this function:
+// 
+// window.location.href = '/thankyou';  // This is the line that redirects.
+// Since you redirect immediately after a donation, the next page (thankyou.ejs) 
+// should also include the code to call updateDonationProgressBar on load.
+        // === GLOBAL REFERENCES & CONFIGURATION ===
+        const form = document.getElementById('donationForm');
+        const popup = document.getElementById('popup');
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let confettiParticles = [];
+        
+        // Donation data that needs to be synchronized between the two halves
+        const DONATIONS_DATA = [
+            { name: "Suresh P.", amount: 5000, message: "For education supplies." },
+            { name: "A Philanthropist", amount: 10000, message: "Supporting health clinics." },
+            { name: "Kavita S.", amount: 1500, message: "Hope for the future." },
+            { name: "In memory of John Doe", amount: 20000, message: "A tribute to kindness." },
+            { name: "Rajesh K.", amount: 750, message: "Every little bit counts!" },
+            { name: "The Sharma Family", amount: 3500, message: "For clean drinking water." },
+            { name: "Anonymous Donor", amount: 1000, message: "God bless." },
+            { name: "Neha M.", amount: 6000, message: "Support local women's shelter." },
+            { name: "Deepak V.", amount: 15000, message: "Building better communities." },
+            { name: "For the Children", amount: 2500, message: "Sending love and care." },
+            { name: "Sunita A.", amount: 1200, message: "Keep up the great work." },
+        ];
+        
+        let donationsList = [...DONATIONS_DATA]; 
+        let currentDonationIndex = 0;
+        let rotatorInterval;
+
+        // === CONFETTI & POPUP LOGIC ===
+        function createConfetti() { 
+            for(let i=0;i<150;i++){
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 10 + 5,
+                    color: `hsl(${Math.random()*360}, 100%, 50%)`,
+                    tilt: Math.random() * 10 - 10,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                    tiltAngle: 0
+                });
+            }
+        }
+        function drawConfetti() { 
+              ctx.clearRect(0,0,canvas.width,canvas.height);
+            confettiParticles.forEach((p)=>{
+                ctx.beginPath();
+                ctx.lineWidth = p.r/2;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r/4, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/4);
+                ctx.stroke();
+              });
+              updateConfetti();
+        }
+        function updateConfetti() { 
+            confettiParticles.forEach((p)=>{
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r/2)/2;
+                p.tilt = Math.sin(p.tiltAngle) * 15;
+                if(p.y > canvas.height) {
+                    p.y = -10;
+                    p.x = Math.random()*canvas.width;
+                }
+            });
+        }
+
+        function runConfetti() {
+            createConfetti();
+            let interval = setInterval(drawConfetti, 15);
+            setTimeout(()=>{
+                clearInterval(interval);
+                confettiParticles = [];
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+            }, 4000); 
+        }
+
+        function showPopup(message, type) {
+            popup.textContent = message;
+            popup.className = `popup ${type}`;
+            popup.style.display = 'block';
+            setTimeout(()=>{ popup.style.display = 'none'; }, 3000);
+        }
+
+        window.addEventListener('resize', ()=>{
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // 1. ⌨️ TYPING ANIMATION LOGIC ⌨️
+        const typedTextElement = document.getElementById('typed-text');
+        const textSourceElement = document.getElementById('text-source');
+        const textToType = textSourceElement.textContent.trim();
+        let charIndex = 0;
+        let typeSpeed = 10; // Milliseconds per character (FAST SPEED)
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                // Add the cursor element (CSS handles the blinking)
+                typedTextElement.innerHTML = textToType.substring(0, charIndex + 1) + '<span class="typing-cursor">|</span>';
+                charIndex++;
+                setTimeout(typeWriter, typeSpeed);
+            } else {
+                // Once typing is done, remove the cursor
+                typedTextElement.innerHTML = textToType;
+            }
+        }
+        
+            // 2. 🔄 DONATION ROTATOR JAVASCRIPT LOGIC 🔄
+            function createDonationElement(donation) {
+                const item = document.createElement('div');
+                item.className = 'donation-item';
+                item.innerHTML = `
+                    <i class="fas fa-heart"></i> 
+                    <span class="donor-name">${donation.name}</span> donated 
+                    <span class="amount">₹${donation.amount.toLocaleString('en-IN')}</span> 
+                    <span class="message">(${donation.message})</span>
+                `;
+                return item;
+            }
+
+            function populateTicker() {
+                const tickerContent = document.getElementById('ticker-content');
+                tickerContent.innerHTML = ''; // Clear existing content
+
+                donationsList.forEach(d => {
+                    tickerContent.appendChild(createDonationElement(d));
+                });
+                
+                if (donationsList.length > 0) {
+                    startDonationRotator();
+                }
+            }
+            
+            function rotateDonation() {
+                const items = document.querySelectorAll('#ticker-content .donation-item');
+                
+                if (items.length === 0) return;
+
+                // 1. Remove active class from all items (Start fade out)
+                items.forEach(item => item.classList.remove('active'));
+
+                // 2. Set active class on the current item (Start fade in)
+                items[currentDonationIndex].classList.add('active');
+
+                // 3. Move to the next index (circular)
+                currentDonationIndex = (currentDonationIndex + 1) % items.length;
+            }
+
+            function startDonationRotator() {
+                if (rotatorInterval) {
+                    clearInterval(rotatorInterval);
+                }
+
+                // Show the first item immediately
+                currentDonationIndex = 0;
+                rotateDonation(); 
+                
+                // Set the interval for rotation (3000ms = 3 seconds)
+                rotatorInterval = setInterval(rotateDonation, 3000);
+            }
+
+            function addDonationToTicker(name, amount) {
+                const newMessage = "New contribution to our mission.";
+                const newItem = { name: name, amount: amount, message: newMessage };
+                
+                // Add to the beginning of the list array
+                donationsList.unshift(newItem);
+                
+                // Re-populate the HTML structure
+                populateTicker();
+
+                // The new item is now at index 0, and startDonationRotator() will show it first.
+            }
+
+           // 3. 🚨 FORM SUBMISSION (Backend Integration) 🚨
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const amount = parseFloat(formData.get('amount'));
+    
+    if (isNaN(amount) || amount < 100) {
+        showPopup("Minimum contribution is ₹100.", "error");
+        return;
+    }
+
+    const data = { 
+        userId: formData.get('userId'), 
+        amount: amount,
+        receiverName: formData.get('receiverName') 
+    };
+
+    try {
+        // Perform the actual fetch request to your server endpoint
+        const response = await fetch('/dona', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        // Check for HTTP errors (e.g., 400 or 500 from the backend)
+        if (!response.ok) {
+            let errorMsg = response.statusText;
+            try {
+                const errorData = await response.json();
+                errorMsg = errorData.message || errorMsg;
+            } catch (e) {
+                // Ignore if JSON parsing fails
+            }
+            throw new Error(`Server Error (${response.status}): ${errorMsg}`);
+        }
+        
+        // --------------------------------------------------------------------
+        // 🟢 SUCCESS ACTION: REDIRECT TO THANK YOU PAGE 🟢
+        
+        // 1. Store the donation details (optional, for thankyou page personalization)
+        localStorage.setItem('lastDonationAmount', amount.toFixed(2));
+        localStorage.setItem('lastDonationName', data.receiverName || 'Generous Donor');
+        
+        // 2. Clear any unnecessary frontend celebration/updates
+        // (Removing the showPopup, confetti, and ticker update here, 
+        // as the page will immediately redirect. You can move them 
+        // to the thankyou.ejs page if needed.)
+
+        // 3. 🔑 THE FIX: Perform the client-side redirect
+        window.location.href = '/thankyou'; 
+        // --------------------------------------------------------------------
+
+    } catch (err) {
+        console.error("Donation submission error:", err);
+        showPopup(err.message || "Donation failed. Please try again.", "error");
+    }
+});
+            // 4. 🚪 SIMPLIFIED LOGOUT LOGIC 🚪
+            const logoutLink = document.getElementById('logout-link');
+
+            if (logoutLink) {
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    
+                    // 🔑 SIMPLIFIED LOGIC: Directly redirect to the login page
+                    showPopup('Redirecting to login page...', 'success');
+                    setTimeout(() => {
+                        // This action should also clear any client-side tokens/cookies 
+                        window.location.href = '/login'; 
+                    }, 500); 
+                });
+            }
+
+
+            // 5. FAQ Accordion Logic
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const parentItem = question.closest('.faq-item');
+                    const answer = parentItem.querySelector('.faq-answer');
+                    
+                    document.querySelectorAll('.faq-item.active').forEach(item => {
+                        if (item !== parentItem) {
+                            item.classList.remove('active');
+                            item.querySelector('.faq-answer').style.maxHeight = null;
+                        }
+                    });
+
+                    if (parentItem.classList.contains('active')) {
+                        parentItem.classList.remove('active');
+                        answer.style.maxHeight = null;
+                    } else {
+                        parentItem.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + 30 + "px"; 
+                    }
+                });
+            });
+
+
+            // 6. Scroll Reveal Logic
+            const revealElements = document.querySelectorAll('.reveal-left, .reveal-right');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1 
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Initialize all logic when the page loads
+            document.addEventListener('DOMContentLoaded', () => {
+                // Start the typing animation
+                typeWriter(); 
+                
+                // Start the donation rotator
+                populateTicker();
+            });
+
+        </script>
+    </body>
+    </html>

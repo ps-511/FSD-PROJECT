@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify OTP | Social Welfare Donation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-dark: #2A2E3C; 
+            --sidebar-bg: #4A306D; 
+            --card-bg: #35394A; 
+            --text-light: #E0E0E0;
+            --text-accent: #FFFFFF; 
+            --input-border: #4D5268;
+            --button-primary: #FFFFFF; 
+            --button-text: #2A2E3C; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-accent);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        .submit-button {
+            width: 100%; 
+            padding: 15px;
+            background-color: var(--button-primary);
+            color: var(--button-text);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background-color: #F0F0F0;
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 1;
+        }
+        .alert.error {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ffaaaa;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Verify Your Mobile</h2>
+        <p>A 6-digit verification code has been sent to your mobile number ending in **<%= mobileEnd %>.</p>
+        
+        <% if (error) { %>
+            <div class="alert error"><%= error %></div>
+        <% } %>
+
+        <form action="/verify" method="POST">
+            <input type="hidden" name="email" value="<%= email %>"> 
+
+            <div class="form-group">
+                <input type="text" name="otp" placeholder="Enter 6-Digit Code" maxlength="6" required />
+            </div>
+
+            <button type="submit" class="submit-button">Verify Account</button>
+        </form>
+    </div>
+</body>
+</html>
